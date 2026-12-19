@@ -1,16 +1,13 @@
-<%@ page contentType="text/html; charset=UTF-8"
-         pageEncoding="UTF-8" %>
+<%@ page language="java"
+    contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
 
 <%@ page import="java.util.List" %>
 <%@ page import="com.tap.model.Restaurant" %>
 
-<%
-    List<Restaurant> restaurants =
-        (List<Restaurant>) request.getAttribute("restaurants");
-%>
-
 <!DOCTYPE html>
-<html>
+
+<html lang="en">
 
 <head>
 
@@ -19,12 +16,12 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Restaurants - Virundhu</title>
+    <title>Virundhu - Restaurants</title>
 
 
-    <!-- =========================
+    <!-- =====================================================
          GOOGLE FONT
-         ========================= -->
+         ===================================================== -->
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -37,15 +34,13 @@
           rel="stylesheet">
 
 
-    <!-- =========================
-         RESTAURANT PAGE CSS
-         ========================= -->
-
     <style>
 
+        /* =====================================================
+           GLOBAL
+           ===================================================== */
+
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
@@ -56,329 +51,795 @@
 
 
         body {
-            font-family: 'Poppins', sans-serif;
-            background: #fffaf5;
-            color: #222;
-        }
+            margin: 0;
 
-
-        /* =========================
-           HERO
-           ========================= */
-
-        .restaurant-hero {
-            padding: 75px 7% 60px;
-            text-align: center;
+            font-family: "Poppins", Arial, sans-serif;
 
             background:
                 linear-gradient(
-                    135deg,
-                    #fff3e6,
-                    #fffaf5
+                    180deg,
+                    #fffaf5 0%,
+                    #ffffff 45%,
+                    #fffaf5 100%
                 );
 
-            scroll-margin-top: 90px;
+            color: #171717;
         }
 
 
-        .hero-small {
+        /* =====================================================
+           HERO BANNER
+           NO IMAGE
+           ===================================================== */
+
+        .restaurant-hero {
+
+            width: 92%;
+
+            max-width: 1400px;
+
+            min-height: 620px;
+
+            margin: 28px auto 0;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            overflow: hidden;
+
+            border-radius: 30px;
+
+            /*
+             * Attractive gradient background
+             */
+
+            background:
+
+                radial-gradient(
+                    circle at 85% 20%,
+                    rgba(255, 123, 24, 0.35),
+                    transparent 28%
+                ),
+
+                radial-gradient(
+                    circle at 80% 80%,
+                    rgba(255, 107, 0, 0.22),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 15% 85%,
+                    rgba(255, 180, 70, 0.18),
+                    transparent 25%
+                ),
+
+                linear-gradient(
+                    125deg,
+                    #111111 0%,
+                    #181818 40%,
+                    #24201d 70%,
+                    #302017 100%
+                );
+
+            box-shadow:
+                0 25px 60px rgba(0, 0, 0, 0.18);
+        }
+
+
+        /* =====================================================
+           DECORATIVE GLOW CIRCLES
+           ===================================================== */
+
+        .restaurant-hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+
+            height: 420px;
+
+            right: -120px;
+
+            top: -130px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 107, 0, 0.45) 0%,
+                    rgba(255, 107, 0, 0.15) 35%,
+                    transparent 70%
+                );
+
+            filter: blur(8px);
+
+            pointer-events: none;
+        }
+
+
+        .restaurant-hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 300px;
+
+            height: 300px;
+
+            left: -130px;
+
+            bottom: -140px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 180, 80, 0.25),
+                    transparent 70%
+                );
+
+            filter: blur(10px);
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           HERO DECORATIVE FOOD ICONS
+           ===================================================== */
+
+        .hero-decoration {
+
+            position: absolute;
+
+            right: 8%;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 390px;
+
+            height: 390px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(255, 107, 0, 0.20),
+                    rgba(255, 107, 0, 0.04) 55%,
+                    transparent 70%
+                );
+
+            box-shadow:
+                0 0 100px rgba(255, 107, 0, 0.12);
+
+            pointer-events: none;
+        }
+
+
+        .hero-decoration::before {
+
+            content: "🍛";
+
+            position: absolute;
+
+            top: 65px;
+
+            left: 65px;
+
+            width: 90px;
+
+            height: 90px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            font-size: 42px;
+
+            animation:
+                floatFood 4s ease-in-out infinite;
+        }
+
+
+        .hero-decoration::after {
+
+            content: "🍕";
+
+            position: absolute;
+
+            right: 55px;
+
+            bottom: 65px;
+
+            width: 90px;
+
+            height: 90px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.12);
+
+            font-size: 42px;
+
+            animation:
+                floatFood 4s ease-in-out infinite 1.2s;
+        }
+
+
+        @keyframes floatFood {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+        }
+
+
+        /* =====================================================
+           HERO CONTENT
+           ===================================================== */
+
+        .hero-content {
+
+            position: relative;
+
+            z-index: 3;
+
+            width: 60%;
+
+            max-width: 760px;
+
+            padding: 55px;
+        }
+
+
+        /* =====================================================
+           SMALL HERO TEXT
+           ===================================================== */
+
+        .hero-small-text {
+
+            display: inline-block;
+
+            margin-bottom: 18px;
+
+            color: #ffffff;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+        }
+
+
+        .hero-dot {
+
             color: #ff6b00;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
+
+            margin: 0 3px;
         }
 
+
+        /* =====================================================
+           HERO HEADING
+           ===================================================== */
 
         .restaurant-hero h1 {
-            font-size: 46px;
+
+            margin: 0;
+
+            color: #ffffff;
+
+            font-size: clamp(
+                46px,
+                5.5vw,
+                78px
+            );
+
+            line-height: 1.02;
+
             font-weight: 800;
-            margin-bottom: 12px;
-            color: #222;
+
+            letter-spacing: -3px;
         }
 
 
         .restaurant-hero h1 span {
-            color: #ff6b00;
+
+            display: block;
+
+            color: #ff7518;
+
+            font-style: italic;
+
+            text-shadow:
+                0 8px 30px rgba(255, 107, 0, 0.20);
         }
 
 
+        /* =====================================================
+           HERO DESCRIPTION
+           ===================================================== */
+
         .restaurant-hero p {
-            color: #777;
-            font-size: 16px;
-            max-width: 650px;
-            margin: auto;
+
+            margin: 24px 0 30px;
+
+            max-width: 570px;
+
+            color: #dddddd;
+
+            font-size: 15px;
+
             line-height: 1.7;
         }
 
 
-        /* =========================
-           UNIQUE SEARCH
-           ========================= */
+        /* =====================================================
+           SEARCH BOX
+           ===================================================== */
 
-        .search-wrapper {
+        .restaurant-search {
+
+            width: 100%;
+
             max-width: 700px;
-            margin: 32px auto 0;
-        }
 
+            min-height: 65px;
 
-        .search-box {
             display: flex;
+
             align-items: center;
 
-            background: white;
+            padding: 5px;
 
-            border: 1px solid #f1dfd1;
+            background: #ffffff;
 
-            border-radius: 18px;
-
-            padding: 7px;
+            border-radius: 50px;
 
             box-shadow:
-                0 12px 35px rgba(0, 0, 0, 0.08);
+                0 15px 40px rgba(0, 0, 0, 0.30);
 
-            transition: 0.3s;
+            transition:
+                box-shadow 0.3s ease,
+                transform 0.3s ease;
         }
 
 
-        .search-box:focus-within {
-            border-color: #ff6b00;
+        .restaurant-search:focus-within {
+
+            transform: translateY(-2px);
 
             box-shadow:
-                0 12px 35px rgba(255, 107, 0, 0.15);
+                0 18px 45px rgba(255, 107, 0, 0.25);
         }
 
 
         .search-icon {
-            width: 48px;
-            height: 48px;
+
+            width: 50px;
 
             display: flex;
+
             align-items: center;
+
             justify-content: center;
 
-            background: #fff3e6;
+            color: #ff6b00;
 
-            border-radius: 14px;
-
-            font-size: 20px;
-
-            flex-shrink: 0;
+            font-size: 22px;
         }
 
 
-        .search-box input {
+        .restaurant-search input {
+
             flex: 1;
 
+            min-width: 0;
+
+            height: 54px;
+
             border: none;
+
             outline: none;
-
-            padding: 14px 16px;
-
-            font-family: 'Poppins', sans-serif;
-
-            font-size: 14px;
 
             background: transparent;
 
-            color: #333;
+            color: #222222;
+
+            font-family: inherit;
+
+            font-size: 14px;
         }
 
 
-        .search-box input::placeholder {
-            color: #999;
+        .restaurant-search input::placeholder {
+
+            color: #929292;
         }
 
 
         .search-button {
+
+            height: 54px;
+
+            padding: 0 28px;
+
             border: none;
 
-            background: #ff6b00;
+            border-radius: 50px;
 
-            color: white;
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff7a00,
+                    #ff5a00
+                );
 
-            padding: 13px 22px;
+            color: #ffffff;
 
-            border-radius: 13px;
+            font-family: inherit;
 
-            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
 
-            font-weight: 600;
+            font-weight: 700;
 
             cursor: pointer;
 
-            transition: 0.3s;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
         }
 
 
         .search-button:hover {
-            background: #e85d00;
+
             transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 22px rgba(
+                    255,
+                    107,
+                    0,
+                    0.35
+                );
         }
 
 
-        .search-hint {
-            text-align: left;
+        /* =====================================================
+           CATEGORY SECTION
+           ===================================================== */
 
-            color: #999;
+        .category-section {
 
-            font-size: 11px;
+            width: 92%;
 
-            margin-top: 8px;
+            max-width: 1400px;
 
-            padding-left: 10px;
+            margin: 42px auto 0;
         }
 
 
-        /* =========================
-           RESTAURANT SECTION
-           ========================= */
+        .section-heading {
 
-        .restaurant-section {
-            padding: 65px 7%;
-        }
-
-
-        .section-header {
             display: flex;
 
             align-items: center;
 
             justify-content: space-between;
 
-            margin-bottom: 30px;
+            gap: 15px;
+
+            margin-bottom: 18px;
         }
 
 
-        .section-header h2 {
-            font-size: 30px;
+        .section-heading h2 {
+
+            margin: 0;
+
+            font-size: 25px;
+
             font-weight: 700;
         }
 
 
-        .restaurant-count {
-            color: #777;
+        .section-heading p {
+
+            margin: 0;
+
+            color: #888888;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+           CATEGORY LIST
+           ===================================================== */
+
+        .category-list {
+
+            display: flex;
+
+            gap: 13px;
+
+            overflow-x: auto;
+
+            padding: 4px 2px 12px;
+
+            scrollbar-width: thin;
+        }
+
+
+        .category-btn {
+
+            flex: 0 0 auto;
+
+            min-width: 110px;
+
+            padding: 12px 17px;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 50px;
+
+            background: #ffffff;
+
+            color: #444444;
+
+            font-family: inherit;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            transition:
+                all 0.25s ease;
+        }
+
+
+        .category-btn:hover {
+
+            border-color: #ff6b00;
+
+            color: #ff6b00;
+
+            transform: translateY(-2px);
+        }
+
+
+        .category-btn.active {
+
+            border-color: #ff6b00;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff7a00,
+                    #ff5a00
+                );
+
+            color: #ffffff;
+
+            box-shadow:
+                0 7px 18px rgba(
+                    255,
+                    107,
+                    0,
+                    0.20
+                );
+        }
+
+
+        /* =====================================================
+           RESTAURANTS SECTION
+           ===================================================== */
+
+        .restaurants-section {
+
+            width: 92%;
+
+            max-width: 1400px;
+
+            margin: 42px auto 80px;
+        }
+
+
+        .restaurants-heading {
+
+            margin-bottom: 23px;
+        }
+
+
+        .restaurants-heading h2 {
+
+            margin: 0 0 5px;
+
+            font-size: 28px;
+
+            font-weight: 700;
+        }
+
+
+        .restaurants-heading p {
+
+            margin: 0;
+
+            color: #777777;
+
             font-size: 14px;
         }
 
 
-        /* =========================
+        /* =====================================================
            RESTAURANT GRID
-           ========================= */
+           ===================================================== */
 
         .restaurant-grid {
+
             display: grid;
 
             grid-template-columns:
-                repeat(3, 1fr);
+                repeat(4, minmax(0, 1fr));
 
-            gap: 28px;
+            gap: 24px;
         }
 
 
-        /* =========================
+        /* =====================================================
            RESTAURANT CARD
-           ========================= */
+           ===================================================== */
 
         .restaurant-card {
-            background: white;
 
-            border-radius: 20px;
+            position: relative;
 
             overflow: hidden;
 
+            background: #ffffff;
+
+            border: 1px solid #eeeeee;
+
+            border-radius: 18px;
+
             box-shadow:
-                0 8px 25px rgba(0, 0, 0, 0.07);
+                0 5px 20px rgba(
+                    0,
+                    0,
+                    0,
+                    0.04
+                );
 
-            transition: 0.3s;
-
-            border: 1px solid #f2f2f2;
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
         }
 
 
         .restaurant-card:hover {
-            transform: translateY(-8px);
+
+            transform: translateY(-7px);
+
+            border-color: #f5d2b8;
 
             box-shadow:
-                0 18px 40px rgba(0, 0, 0, 0.12);
+                0 18px 40px rgba(
+                    0,
+                    0,
+                    0,
+                    0.11
+                );
         }
 
 
-        /* =========================
+        /* =====================================================
            RESTAURANT IMAGE
-           ========================= */
+           ===================================================== */
 
-        .restaurant-image {
+        .restaurant-image-wrapper {
+
+            width: 100%;
+
             height: 210px;
 
             position: relative;
 
             overflow: hidden;
 
-            background: #f5f5f5;
+            background:
+                linear-gradient(
+                    135deg,
+                    #2a2a2a,
+                    #ff6b00
+                );
         }
 
 
-        .restaurant-image img {
+        .restaurant-image {
+
             width: 100%;
+
             height: 100%;
+
+            display: block;
 
             object-fit: cover;
 
-            transition: 0.5s;
+            transition:
+                transform 0.45s ease;
         }
 
 
         .restaurant-card:hover
-        .restaurant-image img {
+        .restaurant-image {
+
             transform: scale(1.07);
         }
 
 
-        /* =========================
-           RATING
-           ========================= */
+        /* =====================================================
+           OFFER BADGE
+           ===================================================== */
 
-        .rating {
+        .offer-badge {
+
             position: absolute;
 
-            top: 15px;
-            left: 15px;
+            left: 12px;
 
-            background: white;
+            bottom: 12px;
 
-            color: #188038;
+            padding: 7px 11px;
 
-            padding: 6px 10px;
+            border-radius: 7px;
 
-            border-radius: 20px;
+            background: #171717;
 
-            font-size: 12px;
-
-            font-weight: 700;
-
-            box-shadow:
-                0 4px 12px rgba(0, 0, 0, 0.12);
-        }
-
-
-        /* =========================
-           OPEN STATUS
-           ========================= */
-
-        .open-status {
-            position: absolute;
-
-            top: 15px;
-            right: 15px;
-
-            background: #e8f7ed;
-
-            color: #188038;
-
-            padding: 6px 11px;
-
-            border-radius: 20px;
+            color: #ffffff;
 
             font-size: 11px;
 
@@ -386,384 +847,459 @@
         }
 
 
-        /* =========================
-           CARD CONTENT
-           ========================= */
+        /* =====================================================
+           FAVOURITE
+           ===================================================== */
 
-        .restaurant-content {
-            padding: 22px;
-        }
+        .favorite-button {
 
+            position: absolute;
 
-        .restaurant-content h3 {
-            font-size: 21px;
+            top: 12px;
 
-            margin-bottom: 7px;
+            right: 12px;
 
-            font-weight: 700;
-        }
+            width: 40px;
 
-
-        .cuisine {
-            display: inline-block;
-
-            background: #fff0e3;
-
-            color: #ff6b00;
-
-            padding: 5px 10px;
-
-            border-radius: 15px;
-
-            font-size: 11px;
-
-            font-weight: 600;
-
-            margin-bottom: 14px;
-        }
-
-
-        .restaurant-info {
-            color: #777;
-
-            font-size: 13px;
-
-            margin: 7px 0;
-        }
-
-
-        .restaurant-bottom {
-            margin-top: 18px;
-
-            padding-top: 15px;
-
-            border-top: 1px solid #eee;
+            height: 40px;
 
             display: flex;
 
             align-items: center;
 
-            justify-content: space-between;
-        }
-
-
-        .delivery-time {
-            font-size: 12px;
-            color: #666;
-        }
-
-
-        /* =========================
-           VIEW MENU BUTTON
-           ========================= */
-
-        .view-menu {
-            text-decoration: none;
-
-            background: #ff6b00;
-
-            color: white;
-
-            padding: 9px 16px;
-
-            border-radius: 20px;
-
-            font-size: 12px;
-
-            font-weight: 600;
-
-            transition: 0.3s;
-        }
-
-
-        .view-menu:hover {
-            background: #e85d00;
-
-            transform: translateX(3px);
-        }
-
-
-        /* =========================
-           LOCATION SECTION
-           ========================= */
-
-        .location-section {
-            padding: 30px 7% 70px;
-
-            scroll-margin-top: 90px;
-        }
-
-
-        .location-content {
-            display: flex;
-
-            align-items: center;
-
-            gap: 20px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #fff0e3,
-                    #fff8f2
-                );
-
-            border: 1px solid #f6dfcd;
-
-            border-radius: 22px;
-
-            padding: 28px 30px;
-
-            box-shadow:
-                0 10px 30px rgba(0, 0, 0, 0.05);
-        }
-
-
-        .location-icon {
-            width: 60px;
-            height: 60px;
-
-            flex-shrink: 0;
-
-            display: flex;
-
-            align-items: center;
             justify-content: center;
-
-            background: white;
-
-            border-radius: 18px;
-
-            font-size: 28px;
-        }
-
-
-        .location-content h2 {
-            font-size: 21px;
-
-            margin-bottom: 5px;
-        }
-
-
-        .location-content p {
-            color: #777;
-
-            font-size: 13px;
-
-            line-height: 1.6;
-        }
-
-
-        .location-button {
-            margin-left: auto;
 
             border: none;
 
-            background: #ff6b00;
+            border-radius: 50%;
 
-            color: white;
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.95
+                );
 
-            padding: 12px 20px;
+            color: #333333;
 
-            border-radius: 25px;
-
-            font-family: 'Poppins', sans-serif;
-
-            font-size: 13px;
-
-            font-weight: 600;
+            font-size: 20px;
 
             cursor: pointer;
 
+            box-shadow:
+                0 5px 15px rgba(
+                    0,
+                    0,
+                    0,
+                    0.12
+                );
+
+            transition:
+                transform 0.2s ease,
+                color 0.2s ease,
+                background-color 0.2s ease;
+        }
+
+
+        .favorite-button:hover {
+
+            transform: scale(1.1);
+
+            background: #fff0e4;
+
+            color: #ff6b00;
+        }
+
+
+        /* =====================================================
+           CARD CONTENT
+           ===================================================== */
+
+        .restaurant-content {
+
+            padding: 17px;
+        }
+
+
+        .restaurant-name-row {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 10px;
+        }
+
+
+        .restaurant-name {
+
+            margin: 0;
+
+            color: #171717;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            line-height: 1.3;
+        }
+
+
+        /* =====================================================
+           RATING
+           ===================================================== */
+
+        .rating {
+
+            flex: 0 0 auto;
+
+            padding: 5px 8px;
+
+            border-radius: 7px;
+
+            background: #159447;
+
+            color: #ffffff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           CUISINE
+           ===================================================== */
+
+        .cuisine {
+
+            margin: 9px 0 5px;
+
+            overflow: hidden;
+
+            color: #777777;
+
+            font-size: 13px;
+
             white-space: nowrap;
 
-            transition: 0.3s;
+            text-overflow: ellipsis;
         }
 
 
-        .location-button:hover {
-            background: #e85d00;
+        /* =====================================================
+           LOCATION
+           ===================================================== */
 
-            transform: translateY(-2px);
+        .restaurant-location {
+
+            margin: 0;
+
+            overflow: hidden;
+
+            color: #999999;
+
+            font-size: 12px;
+
+            white-space: nowrap;
+
+            text-overflow: ellipsis;
         }
 
 
-        /* =========================
-           FOOTER
-           ========================= */
+        /* =====================================================
+           RESTAURANT INFO
+           ===================================================== */
 
-        .footer {
-            margin-top: 20px;
+        .restaurant-info {
 
-            background: #222;
+            display: flex;
 
-            color: white;
+            align-items: center;
+
+            gap: 8px;
+
+            margin-top: 14px;
+
+            padding-top: 13px;
+
+            border-top: 1px solid #eeeeee;
+
+            color: #555555;
+
+            font-size: 12px;
+
+            font-weight: 500;
+        }
+
+
+        /* =====================================================
+           VIEW MENU
+           ===================================================== */
+
+        .view-menu-button {
+
+            display: block;
+
+            width: 100%;
+
+            margin-top: 14px;
+
+            padding: 11px;
+
+            border-radius: 10px;
+
+            background: #fff0e4;
+
+            color: #ff6b00;
 
             text-align: center;
 
-            padding: 35px 20px;
-        }
-
-
-        .footer-logo {
-            color: #ff6b00;
-
-            font-size: 25px;
-
-            font-weight: 800;
-
-            margin-bottom: 10px;
-        }
-
-
-        .footer p {
-            color: #aaa;
+            text-decoration: none;
 
             font-size: 13px;
+
+            font-weight: 700;
+
+            transition:
+                background-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
         }
 
 
-        /* =========================
-           RESPONSIVE TABLET
-           ========================= */
+        .view-menu-button:hover {
 
-        @media (max-width: 1000px) {
+            background: #ff6b00;
+
+            color: #ffffff;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* =====================================================
+           NO RESULTS
+           ===================================================== */
+
+        .no-results {
+
+            display: none;
+
+            padding: 55px 20px;
+
+            text-align: center;
+
+            color: #777777;
+        }
+
+
+        .no-results-icon {
+
+            margin-bottom: 10px;
+
+            font-size: 45px;
+        }
+
+
+        .no-results h3 {
+
+            margin: 0 0 5px;
+
+            color: #333333;
+        }
+
+
+        .no-results p {
+
+            margin: 0;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           TABLET
+           ===================================================== */
+
+        @media (max-width: 1100px) {
 
             .restaurant-grid {
+
                 grid-template-columns:
-                    repeat(2, 1fr);
+                    repeat(3, minmax(0, 1fr));
+            }
+
+
+            .hero-decoration {
+
+                right: 3%;
+
+                width: 320px;
+
+                height: 320px;
             }
 
         }
 
 
-        /* =========================
-           RESPONSIVE MOBILE
-           ========================= */
+        /* =====================================================
+           SMALL TABLET
+           ===================================================== */
 
-        @media (max-width: 700px) {
+        @media (max-width: 800px) {
 
             .restaurant-hero {
-                padding: 50px 5%;
+
+                width: 94%;
+
+                min-height: 570px;
             }
 
 
-            .restaurant-hero h1 {
-                font-size: 36px;
+            .hero-content {
+
+                width: 100%;
+
+                padding: 40px 30px;
             }
 
 
-            .restaurant-section {
-                padding: 45px 5%;
+            .hero-decoration {
+
+                right: -100px;
+
+                top: 55%;
+
+                width: 300px;
+
+                height: 300px;
+
+                opacity: 0.45;
             }
 
 
             .restaurant-grid {
-                grid-template-columns: 1fr;
-            }
 
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
 
-            .section-header {
-                flex-direction: column;
-
-                align-items: flex-start;
-
-                gap: 5px;
-            }
-
-
-            .search-box {
-                border-radius: 15px;
-            }
-
-
-            .search-icon {
-                width: 42px;
-                height: 42px;
-            }
-
-
-            .search-button {
-                padding: 11px 15px;
-            }
-
-
-            .location-section {
-                padding: 20px 5% 50px;
-            }
-
-
-            .location-content {
-                flex-direction: column;
-
-                text-align: center;
-
-                padding: 25px 20px;
-            }
-
-
-            .location-button {
-                margin-left: 0;
-
-                width: 100%;
+                gap: 18px;
             }
 
         }
 
 
-        /* =========================
-           SMALL MOBILE
-           ========================= */
+        /* =====================================================
+           MOBILE
+           ===================================================== */
 
-        @media (max-width: 450px) {
+        @media (max-width: 550px) {
+
+            .restaurant-hero {
+
+                min-height: 540px;
+
+                border-radius: 20px;
+            }
+
+
+            .hero-content {
+
+                padding: 30px 20px;
+            }
+
+
+            .hero-small-text {
+
+                font-size: 9px;
+
+                letter-spacing: 2px;
+            }
+
 
             .restaurant-hero h1 {
-                font-size: 30px;
+
+                font-size: 42px;
+
+                letter-spacing: -1px;
             }
 
 
             .restaurant-hero p {
-                font-size: 14px;
+
+                font-size: 13px;
+
+                line-height: 1.6;
             }
 
 
-            .search-box {
-                padding: 5px;
+            .restaurant-search {
+
+                min-height: 58px;
             }
 
 
-            .search-box input {
-                padding: 12px 8px;
+            .search-icon {
+
+                width: 40px;
+
+                font-size: 18px;
+            }
+
+
+            .restaurant-search input {
+
+                height: 48px;
 
                 font-size: 12px;
             }
 
 
             .search-button {
-                font-size: 11px;
 
-                padding: 10px 12px;
+                height: 48px;
+
+                padding: 0 17px;
+
+                font-size: 12px;
             }
 
 
-            .restaurant-content {
-                padding: 18px;
+            .hero-decoration {
+
+                right: -150px;
+
+                top: 55%;
+
+                width: 280px;
+
+                height: 280px;
+
+                opacity: 0.3;
             }
 
 
-            .restaurant-bottom {
-                flex-direction: column;
+            .restaurant-grid {
 
-                align-items: flex-start;
+                grid-template-columns: 1fr;
 
-                gap: 12px;
+                gap: 20px;
             }
 
 
-            .view-menu {
-                width: 100%;
+            .restaurant-image-wrapper {
 
-                text-align: center;
+                height: 220px;
+            }
+
+
+            .restaurants-heading h2 {
+
+                font-size: 23px;
             }
 
         }
@@ -776,239 +1312,407 @@
 <body>
 
 
-    <!-- =========================
-         COMMON NAVBAR
-         ========================= -->
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
 
     <jsp:include page="navbar.jsp" />
 
 
-    <!-- =========================
+    <!-- =====================================================
          HERO
-         ========================= -->
+         ===================================================== -->
 
-    <section class="restaurant-hero"
-             id="restaurantHero">
-
-        <div class="hero-small">
-            DISCOVER • ORDER • ENJOY
-        </div>
+    <section class="restaurant-hero">
 
 
-        <h1>
-            Discover
-            <span>Restaurants</span>
-        </h1>
+        <!-- Decorative background circle -->
+
+        <div class="hero-decoration"></div>
 
 
-        <p>
-            Explore delicious food from your favourite
-            restaurants and discover your next meal.
-        </p>
+        <div class="hero-content">
 
 
-        <!-- =========================
-             SEARCH
-             ========================= -->
+            <div class="hero-small-text">
 
-        <div class="search-wrapper">
+                REAL FOOD
 
-            <div class="search-box">
+                <span class="hero-dot">•</span>
 
-                <div class="search-icon">
-                    &#128269;
-                </div>
+                REAL FLAVOURS
+
+                <span class="hero-dot">•</span>
+
+                RIGHT TO YOUR DOOR
+
+            </div>
+
+
+            <h1>
+
+                Good Food
+
+                <span>
+                    Good Mood
+                </span>
+
+            </h1>
+
+
+            <p>
+
+                Explore the best restaurants near you and
+                order your favourite food from Virundhu.
+
+            </p>
+
+
+            <!-- =================================================
+                 SEARCH
+                 ================================================= -->
+
+            <div class="restaurant-search">
+
+
+                <span class="search-icon">
+                    📍
+                </span>
 
 
                 <input
                     type="text"
                     id="restaurantSearch"
-                    placeholder="What are you craving today?"
-                    onkeyup="searchRestaurants()">
+                    placeholder="Search restaurants or cuisine..."
+                    autocomplete="off">
 
 
                 <button
-                    class="search-button"
                     type="button"
+                    class="search-button"
                     onclick="searchRestaurants()">
 
-                    Search
+                    🔎 Search
 
                 </button>
 
+
             </div>
 
 
-            <div class="search-hint">
-                Try searching for "Biryani", "Dosa", "Chinese"...
-            </div>
+        </div>
+
+
+    </section>
+
+
+    <!-- =====================================================
+         CATEGORY SECTION
+         ===================================================== -->
+
+    <section class="category-section">
+
+
+        <div class="section-heading">
+
+            <h2>
+                What are you craving?
+            </h2>
+
+            <p>
+                Explore by cuisine
+            </p>
+
+        </div>
+
+
+        <div class="category-list">
+
+
+            <button
+                type="button"
+                class="category-btn active"
+                onclick="filterCategory('all', this)">
+
+                🍽️ All
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('biryani', this)">
+
+                🍛 Biryani
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('south indian', this)">
+
+                🥘 South Indian
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('north indian', this)">
+
+                🫓 North Indian
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('chinese', this)">
+
+                🥡 Chinese
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('pizza', this)">
+
+                🍕
+
+                Pizza
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('dessert', this)">
+
+                🍰 Desserts
+
+            </button>
+
+
+            <button
+                type="button"
+                class="category-btn"
+                onclick="filterCategory('street', this)">
+
+                🌮 Street Food
+
+            </button>
+
 
         </div>
 
     </section>
 
 
-
-    <!-- =========================
+    <!-- =====================================================
          RESTAURANTS
-         ========================= -->
+         ===================================================== -->
 
-    <section class="restaurant-section">
+    <section class="restaurants-section">
 
 
-        <div class="section-header">
+        <div class="restaurants-heading">
 
             <h2>
-                Popular Restaurants
+                Top restaurants near you
             </h2>
 
-
-            <span class="restaurant-count">
-
-                <%= restaurants != null
-                    ? restaurants.size()
-                    : 0 %>
-
-                Restaurants
-
-            </span>
+            <p>
+                Handpicked places for your next delicious meal
+            </p>
 
         </div>
 
 
-
-        <div class="restaurant-grid"
-             id="restaurantGrid">
+        <div
+            class="restaurant-grid"
+            id="restaurantGrid">
 
 
             <%
 
+                List<Restaurant> restaurants =
+                    (List<Restaurant>)
+                    request.getAttribute("restaurants");
+
+
                 if (restaurants != null &&
                     !restaurants.isEmpty()) {
+
 
                     for (Restaurant restaurant : restaurants) {
 
             %>
 
 
-            <!-- =========================
-                 RESTAURANT CARD
-                 ========================= -->
+            <article
+                class="restaurant-card"
 
-            <div class="restaurant-card"
+                data-name="<%= restaurant.getName().toLowerCase() %>"
 
-                 data-name="<%= restaurant.getName().toLowerCase() %>"
+                data-cuisine="<%= restaurant.getCuisineType() != null
+                    ? restaurant.getCuisineType().toLowerCase()
+                    : "" %>">
 
-                 data-cuisine="<%= restaurant.getCuisineType().toLowerCase() %>">
+
+                <!-- =================================================
+                     RESTAURANT IMAGE
+                     ================================================= -->
+
+                <div class="restaurant-image-wrapper">
 
 
-                <!-- IMAGE -->
+                    <%
 
-                <div class="restaurant-image">
+                        String imagePath =
+                            restaurant.getImagePath();
+
+
+                        if (imagePath == null ||
+                            imagePath.trim().isEmpty()) {
+
+                            imagePath =
+                                "https://via.placeholder.com/800x500/ff6b00/ffffff?text=Virundhu";
+
+                        }
+
+                    %>
 
 
                     <img
-                        src="<%= restaurant.getImagePath() %>"
+                        src="<%= imagePath %>"
 
                         alt="<%= restaurant.getName() %>"
 
-                        onerror="this.src='https://via.placeholder.com/600x400?text=Virundhu+Restaurant';">
+                        class="restaurant-image"
+
+                        onerror="this.onerror=null; this.src='https://via.placeholder.com/800x500/ff6b00/ffffff?text=Virundhu';">
 
 
-                    <!-- RATING -->
+                    <!-- OFFER -->
 
-                    <div class="rating">
+                    <span class="offer-badge">
 
-                        &#11088;
-                        <%= restaurant.getRating() %>
-
-                    </div>
-
-
-                    <!-- OPEN STATUS -->
-
-                    <div class="open-status">
-
-                        &#9679; Open
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- CONTENT -->
-
-                <div class="restaurant-content">
-
-
-                    <h3>
-
-                        <%= restaurant.getName() %>
-
-                    </h3>
-
-
-                    <!-- CUISINE -->
-
-                    <span class="cuisine">
-
-                        <%= restaurant.getCuisineType() %>
+                        🎁 Special offers
 
                     </span>
 
 
-                    <!-- ADDRESS -->
+                    <!-- FAVOURITE -->
 
-                    <div class="restaurant-info">
+                    <button
+                        type="button"
 
-                        &#128205;
+                        class="favorite-button"
 
-                        <%= restaurant.getAddress() %>
+                        onclick="toggleFavorite(this)"
 
-                    </div>
+                        aria-label="Add to favourites">
 
+                        ♡
 
-                    <!-- DELIVERY -->
-
-                    <div class="restaurant-info">
-
-                        &#128336;
-
-                        <%= restaurant.getDeliveryTime() %>
-
-                        mins delivery
-
-                    </div>
+                    </button>
 
 
-
-                    <!-- BOTTOM -->
-
-                    <div class="restaurant-bottom">
+                </div>
 
 
-                        <span class="delivery-time">
+                <!-- =================================================
+                     CARD CONTENT
+                     ================================================= -->
 
-                            &#128666; Fast delivery
+                <div class="restaurant-content">
+
+
+                    <div class="restaurant-name-row">
+
+
+                        <h3 class="restaurant-name">
+
+                            <%= restaurant.getName() %>
+
+                        </h3>
+
+
+                        <span class="rating">
+
+                            ⭐ <%= restaurant.getRating() %>
 
                         </span>
 
 
-                        <a
-                            href="<%= request.getContextPath() %>/menu?restaurantId=<%= restaurant.getRestaurantId() %>"
+                    </div>
 
-                            class="view-menu">
 
-                            View Menu &#8594;
+                    <p class="cuisine">
 
-                        </a>
+                        <%= restaurant.getCuisineType() %>
+
+                    </p>
+
+
+                    <p class="restaurant-location">
+
+                        📍 <%= restaurant.getAddress() %>
+
+                    </p>
+
+
+                    <div class="restaurant-info">
+
+
+                        <span>
+
+                            🕒
+
+                            <%= restaurant.getDeliveryTime() %>
+
+                            mins
+
+                        </span>
+
+
+                        <span>
+                            •
+                        </span>
+
+
+                        <span>
+
+                            🚴 Fast delivery
+
+                        </span>
+
 
                     </div>
 
+
+                    <a
+                        href="menu?restaurantId=<%= restaurant.getRestaurantId() %>"
+
+                        class="view-menu-button">
+
+                        View Menu →
+
+                    </a>
+
+
                 </div>
 
-            </div>
+
+            </article>
 
 
             <%
@@ -1020,42 +1724,30 @@
             %>
 
 
-            <!-- =========================
-                 NO RESTAURANTS
-                 ========================= -->
-
-            <div style="
-                grid-column: 1 / -1;
-                text-align: center;
-                padding: 70px 20px;
-            ">
-
-
                 <div style="
-                    font-size: 60px;
-                    margin-bottom: 15px;
+                    grid-column: 1 / -1;
+                    text-align: center;
+                    padding: 60px 20px;
+                    color: #777777;
                 ">
 
-                    &#127860;
+
+                    <div style="font-size: 50px;">
+                        🍽️
+                    </div>
+
+
+                    <h3>
+                        No restaurants available
+                    </h3>
+
+
+                    <p>
+                        Please check again later.
+                    </p>
+
 
                 </div>
-
-
-                <h2>
-                    No restaurants found
-                </h2>
-
-
-                <p style="
-                    color: #777;
-                    margin-top: 8px;
-                ">
-
-                    Please try again later.
-
-                </p>
-
-            </div>
 
 
             <%
@@ -1067,133 +1759,94 @@
 
         </div>
 
-    </section>
+
+        <!-- =================================================
+             NO SEARCH RESULTS
+             ================================================= -->
+
+        <div
+            class="no-results"
+            id="noResults">
 
 
-
-    <!-- =========================
-         LOCATION
-         ========================= -->
-
-    <section class="location-section"
-             id="location">
-
-
-        <div class="location-content">
-
-
-            <div class="location-icon">
-
-                &#128205;
-
+            <div class="no-results-icon">
+                🔎
             </div>
 
 
-            <div>
-
-                <h2>
-                    Find delicious food near you
-                </h2>
+            <h3>
+                No restaurants found
+            </h3>
 
 
-                <p>
-                    Discover restaurants and delicious meals
-                    available around your location.
-                </p>
-
-            </div>
-
-
-            <button
-                type="button"
-                class="location-button"
-                onclick="getMyLocation()">
-
-                &#128205; Use My Location
-
-            </button>
+            <p>
+                Try searching for another restaurant or cuisine.
+            </p>
 
 
         </div>
 
+
     </section>
 
 
-
-    <!-- =========================
-         FOOTER
-         ========================= -->
-
-    <footer class="footer">
-
-
-        <div class="footer-logo">
-
-            🍴 VIRUNDHU
-
-        </div>
-
-
-        <p>
-            Delicious food. Delivered with love.
-        </p>
-
-
-        <p style="margin-top: 10px;">
-
-            &copy; 2026 Virundhu.
-            All rights reserved.
-
-        </p>
-
-
-    </footer>
-
-
-
-    <!-- =========================
+    <!-- =====================================================
          JAVASCRIPT
-         ========================= -->
+         ===================================================== -->
 
     <script>
 
 
-        /* =========================
-           RESTAURANT SEARCH
-           ========================= */
+        /* =====================================================
+           SEARCH
+           ===================================================== */
 
         function searchRestaurants() {
 
-            let searchValue =
-                document
-                    .getElementById("restaurantSearch")
-                    .value
+            const searchInput =
+                document.getElementById(
+                    "restaurantSearch"
+                );
+
+
+            const searchText =
+                searchInput.value
                     .toLowerCase()
                     .trim();
 
 
-            let cards =
-                document
-                    .querySelectorAll(".restaurant-card");
+            const cards =
+                document.querySelectorAll(
+                    ".restaurant-card"
+                );
+
+
+            let visibleCount = 0;
 
 
             cards.forEach(function(card) {
 
+                const name =
+                    card.dataset.name || "";
 
-                let name =
-                    card.getAttribute("data-name");
 
-
-                let cuisine =
-                    card.getAttribute("data-cuisine");
+                const cuisine =
+                    card.dataset.cuisine || "";
 
 
                 if (
-                    name.includes(searchValue) ||
-                    cuisine.includes(searchValue)
+
+                    searchText === "" ||
+
+                    name.includes(searchText) ||
+
+                    cuisine.includes(searchText)
+
                 ) {
 
                     card.style.display = "";
+
+                    visibleCount++;
 
                 } else {
 
@@ -1203,63 +1856,161 @@
 
             });
 
+
+            showNoResults(visibleCount);
+
         }
 
 
+        /* =====================================================
+           LIVE SEARCH
+           ===================================================== */
 
-        /* =========================
-           GET USER LOCATION
-           ========================= */
-
-        function getMyLocation() {
-
-
-            if (!navigator.geolocation) {
-
-                alert(
-                    "Location is not supported by your browser."
-                );
-
-                return;
-
-            }
+        const restaurantSearch =
+            document.getElementById(
+                "restaurantSearch"
+            );
 
 
-            navigator.geolocation.getCurrentPosition(
-
-                function(position) {
-
-
-                    const latitude =
-                        position.coords.latitude;
+        restaurantSearch.addEventListener(
+            "input",
+            searchRestaurants
+        );
 
 
-                    const longitude =
-                        position.coords.longitude;
+        /* =====================================================
+           ENTER KEY
+           ===================================================== */
 
+        restaurantSearch.addEventListener(
+            "keydown",
+            function(event) {
 
-                    alert(
-                        "Your location detected!\\n\\n" +
+                if (event.key === "Enter") {
 
-                        "Latitude: " +
-                        latitude +
-
-                        "\\nLongitude: " +
-                        longitude
-                    );
-
-                },
-
-
-                function(error) {
-
-                    alert(
-                        "Please allow location access in your browser."
-                    );
+                    searchRestaurants();
 
                 }
 
-            );
+            }
+        );
+
+
+        /* =====================================================
+           CATEGORY FILTER
+           ===================================================== */
+
+        function filterCategory(category, button) {
+
+            const buttons =
+                document.querySelectorAll(
+                    ".category-btn"
+                );
+
+
+            buttons.forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            const cards =
+                document.querySelectorAll(
+                    ".restaurant-card"
+                );
+
+
+            let visibleCount = 0;
+
+
+            cards.forEach(function(card) {
+
+                const cuisine =
+                    card.dataset.cuisine || "";
+
+
+                const name =
+                    card.dataset.name || "";
+
+
+                if (
+
+                    category === "all" ||
+
+                    cuisine.includes(category) ||
+
+                    name.includes(category)
+
+                ) {
+
+                    card.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            showNoResults(visibleCount);
+
+        }
+
+
+        /* =====================================================
+           NO RESULTS
+           ===================================================== */
+
+        function showNoResults(count) {
+
+            const noResults =
+                document.getElementById(
+                    "noResults"
+                );
+
+
+            if (count === 0) {
+
+                noResults.style.display = "block";
+
+            } else {
+
+                noResults.style.display = "none";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FAVOURITE
+           ===================================================== */
+
+        function toggleFavorite(button) {
+
+            if (
+                button.innerHTML.trim() === "♡"
+            ) {
+
+                button.innerHTML = "♥";
+
+                button.style.color = "#ff6b00";
+
+            } else {
+
+                button.innerHTML = "♡";
+
+                button.style.color = "";
+
+            }
 
         }
 
