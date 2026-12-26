@@ -1,3 +1,4 @@
+
 package com.tap.model;
 
 public class Order {
@@ -10,12 +11,18 @@ public class Order {
     private String paymentMode;
     private String address;
 
+    // New payment fields
+    private String paymentStatus;
+    private String razorpayOrderId;
+    private String razorpayPaymentId;
+
     public Order() {
     }
 
     public Order(int orderId, int userId, int restaurantId,
                  double totalAmount, String status,
                  String paymentMode, String address) {
+
         this.orderId = orderId;
         this.userId = userId;
         this.restaurantId = restaurantId;
@@ -27,6 +34,7 @@ public class Order {
 
     public Order(int userId, int restaurantId, double totalAmount,
                  String status, String paymentMode, String address) {
+
         this.userId = userId;
         this.restaurantId = restaurantId;
         this.totalAmount = totalAmount;
@@ -91,6 +99,33 @@ public class Order {
         this.address = address;
     }
 
+    // Payment status getter and setter
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(String paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    // Razorpay order ID getter and setter
+    public String getRazorpayOrderId() {
+        return razorpayOrderId;
+    }
+
+    public void setRazorpayOrderId(String razorpayOrderId) {
+        this.razorpayOrderId = razorpayOrderId;
+    }
+
+    // Razorpay payment ID getter and setter
+    public String getRazorpayPaymentId() {
+        return razorpayPaymentId;
+    }
+
+    public void setRazorpayPaymentId(String razorpayPaymentId) {
+        this.razorpayPaymentId = razorpayPaymentId;
+    }
+
     @Override
     public String toString() {
         return "Order [orderId=" + orderId
@@ -99,6 +134,9 @@ public class Order {
                 + ", totalAmount=" + totalAmount
                 + ", status=" + status
                 + ", paymentMode=" + paymentMode
-                + ", address=" + address + "]";
+                + ", address=" + address
+                + ", paymentStatus=" + paymentStatus
+                + ", razorpayOrderId=" + razorpayOrderId
+                + ", razorpayPaymentId=" + razorpayPaymentId + "]";
     }
 }

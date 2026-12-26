@@ -1,3 +1,7 @@
+
+<%@ page contentType="text/html; charset=UTF-8"
+         pageEncoding="UTF-8" %>
+
 <%@ page import="com.tap.model.Cart" %>
 <%@ page import="com.tap.model.CartItem" %>
 <%@ page import="java.util.List" %>
@@ -15,15 +19,16 @@
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
 
     <meta charset="UTF-8">
 
-    <title>Checkout - Virundhu</title>
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout - Virundhu</title>
 
     <link rel="preconnect"
           href="https://fonts.googleapis.com">
@@ -34,6 +39,9 @@
 
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap"
           rel="stylesheet">
+
+    <!-- Razorpay Checkout Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
     <style>
 
@@ -210,11 +218,7 @@
             padding: 15px;
             border: none;
             border-radius: 12px;
-            background: linear-gradient(
-                135deg,
-                #ff6b00,
-                #ff9500
-            );
+            background: linear-gradient(135deg, #ff6b00, #ff9500);
             color: white;
             font-size: 17px;
             font-weight: 600;
@@ -228,12 +232,18 @@
             box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);
         }
 
+        .place-order-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .back-cart {
             display: inline-block;
-            margin-bottom: 25px;
+            margin-bottom: 30px;
             color: #ff6b00;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 700;
         }
 
         .back-cart:hover {
@@ -253,7 +263,157 @@
             .page-title h1 {
                 font-size: 30px;
             }
+
         }
+        /* =========================================
+   LOGIN REQUIRED POPUP
+========================================= */
+
+.login-popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 99999;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.login-popup-overlay.active {
+    display: flex;
+}
+
+.login-popup {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 35px 30px;
+    text-align: center;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+
+    animation: popupAppear 0.3s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.login-popup-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: #777;
+    cursor: pointer;
+}
+
+.login-popup-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0e3;
+    border-radius: 50%;
+
+    font-size: 35px;
+}
+
+.login-popup h2 {
+    color: #ff6b00;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.login-popup h3 {
+    color: #222;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.login-popup p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.login-popup-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-popup-login {
+    background: linear-gradient(135deg, #ff6b00, #ff9500);
+    color: white;
+    border: none;
+}
+
+.login-popup-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(255, 107, 0, 0.3);
+}
+
+.login-popup-signup {
+    background: white;
+    color: #ff6b00;
+    border: 1px solid #ff6b00;
+}
+
+.login-popup-signup:hover {
+    background: #fff3e8;
+    transform: translateY(-2px);
+}
+
+.login-popup-note {
+    display: block;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #999;
+}
+
+@media (max-width: 480px) {
+    .login-popup {
+        padding: 30px 20px;
+    }
+
+    .login-popup h2 {
+        font-size: 23px;
+    }
+}
 
     </style>
 
@@ -261,14 +421,17 @@
 
 <body>
 
+    <!-- NAVBAR -->
     <jsp:include page="navbar.jsp" />
 
     <div class="checkout-container">
 
+        <!-- BACK TO CART -->
         <a href="cart" class="back-cart">
-            ← Back to Cart
+            &#8592; Back to Cart
         </a>
 
+        <!-- PAGE TITLE -->
         <div class="page-title">
 
             <h1>Checkout</h1>
@@ -279,19 +442,16 @@
 
         </div>
 
-
         <div class="checkout-layout">
 
-
-            <!-- ========================= -->
             <!-- DELIVERY DETAILS -->
-            <!-- ========================= -->
 
             <div class="checkout-card">
 
                 <h2>Delivery Details</h2>
 
-                <form action="placeOrder"
+                <form id="checkoutForm"
+                      action="<%= request.getContextPath() %>/placeOrder"
                       method="post">
 
                     <div class="form-group">
@@ -308,10 +468,11 @@
 
                     </div>
 
-
                     <h2>Payment Method</h2>
 
                     <div class="payment-options">
+
+                        <!-- CASH ON DELIVERY -->
 
                         <label class="payment-option">
 
@@ -327,40 +488,27 @@
 
                         </label>
 
+                        <!-- ONLINE PAYMENT -->
 
                         <label class="payment-option">
 
                             <input
                                 type="radio"
                                 name="paymentMode"
-                                value="UPI">
+                                value="Online">
 
                             <span>
-                                UPI
-                            </span>
-
-                        </label>
-
-
-                        <label class="payment-option">
-
-                            <input
-                                type="radio"
-                                name="paymentMode"
-                                value="Card">
-
-                            <span>
-                                Credit / Debit Card
+                                Pay Online (UPI / Cards / Net Banking)
                             </span>
 
                         </label>
 
                     </div>
 
-
                     <button
                         type="submit"
-                        class="place-order-button">
+                        class="place-order-button"
+                        id="placeOrderButton">
 
                         Place Order
 
@@ -370,22 +518,17 @@
 
             </div>
 
-
-            <!-- ========================= -->
             <!-- ORDER SUMMARY -->
-            <!-- ========================= -->
 
             <div class="checkout-card">
 
                 <h2>Order Summary</h2>
 
-
                 <%
                     for (CartItem item : items) {
 
                         double itemTotal =
-                                item.getPrice()
-                                * item.getQuantity();
+                                item.getPrice() * item.getQuantity();
                 %>
 
                     <div class="order-item">
@@ -404,31 +547,21 @@
                             }
                         %>
 
-
                         <div class="item-details">
 
                             <div class="item-name">
-
                                 <%= item.getItemName() %>
-
                             </div>
 
                             <div class="item-quantity">
-
-                                Qty:
-                                <%= item.getQuantity() %>
-
+                                Qty: <%= item.getQuantity() %>
                             </div>
 
                         </div>
 
-
                         <div class="item-price">
 
-                            ₹<%= String.format(
-                                "%.2f",
-                                itemTotal
-                            ) %>
+                            &#8377;<%= String.format("%.2f", itemTotal) %>
 
                         </div>
 
@@ -438,49 +571,34 @@
                     }
                 %>
 
+                <!-- TOTAL SECTION -->
 
                 <div class="total-section">
 
                     <div class="total-row">
 
-                        <span>
-                            Item Total
-                        </span>
+                        <span>Item Total</span>
 
                         <span>
-                            ₹<%= String.format(
-                                "%.2f",
-                                total
-                            ) %>
+                            &#8377;<%= String.format("%.2f", total) %>
                         </span>
 
                     </div>
-
 
                     <div class="total-row">
 
-                        <span>
-                            Delivery Fee
-                        </span>
+                        <span>Delivery Fee</span>
 
-                        <span>
-                            ₹0.00
-                        </span>
+                        <span>&#8377;0.00</span>
 
                     </div>
 
-
                     <div class="total-row final">
 
-                        <span>
-                            Total
-                        </span>
+                        <span>Total</span>
 
                         <span>
-                            ₹<%= String.format(
-                                "%.2f",
-                                total
-                            ) %>
+                            &#8377;<%= String.format("%.2f", total) %>
                         </span>
 
                     </div>
@@ -492,6 +610,269 @@
         </div>
 
     </div>
+
+<!-- LOGIN REQUIRED POPUP -->
+
+<div class="login-popup-overlay" id="loginPopup">
+
+    <div class="login-popup">
+
+        <button
+            type="button"
+            class="login-popup-close"
+            id="closeLoginPopup">
+            &times;
+        </button>
+
+        <div class="login-popup-icon">
+            &#128722;
+        </div>
+
+        <h2>You're Almost There!</h2>
+
+        <h3>Just One Step Ahead</h3>
+
+        <p>
+            Please log in or create an account
+            to place your order and enjoy delicious
+            food with Virundhu!
+        </p>
+
+        <!-- LOGIN BUTTON -->
+
+        <a
+            href="<%= request.getContextPath() %>/login.jsp"
+            class="login-popup-btn login-popup-login">
+
+            Login
+
+        </a>
+
+        <!-- SIGN UP BUTTON -->
+
+        <a
+            href="<%= request.getContextPath() %>/signup.jsp"
+            class="login-popup-btn login-popup-signup">
+
+            Create an Account
+
+        </a>
+
+        <span class="login-popup-note">
+            Your delicious journey is just one step away!
+        </span>
+
+    </div>
+
+</div>
+    <!-- RAZORPAY PAYMENT JAVASCRIPT -->
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    console.log("Virundhu checkout JavaScript loaded");
+
+    const checkoutForm = document.getElementById("checkoutForm");
+    const placeOrderButton = document.getElementById("placeOrderButton");
+    const loginPopup = document.getElementById("loginPopup");
+    const closeLoginPopup = document.getElementById("closeLoginPopup");
+
+    // Check elements
+    console.log("Checkout form:", checkoutForm);
+    console.log("Place order button:", placeOrderButton);
+    console.log("Login popup:", loginPopup);
+
+    // Check login session
+    const isLoggedIn = <%= session.getAttribute("loggedInUser") != null %>;
+
+    console.log("User logged in:", isLoggedIn);
+
+    // Stop if required elements are missing
+    if (!checkoutForm || !placeOrderButton || !loginPopup || !closeLoginPopup) {
+        console.error("Checkout HTML elements are missing!");
+        return;
+    }
+
+    function showLoginPopup() {
+        loginPopup.classList.add("active");
+        console.log("Login popup displayed");
+    }
+
+    function hideLoginPopup() {
+        loginPopup.classList.remove("active");
+    }
+
+    closeLoginPopup.addEventListener("click", hideLoginPopup);
+
+    loginPopup.addEventListener("click", function(event) {
+        if (event.target === loginPopup) {
+            hideLoginPopup();
+        }
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            hideLoginPopup();
+        }
+    });
+
+    // Guest check when clicking Place Order
+    placeOrderButton.addEventListener("click", function(event) {
+        if (!isLoggedIn) {
+            event.preventDefault();
+            showLoginPopup();
+        }
+    });
+
+    // Form submission
+    checkoutForm.addEventListener("submit", async function(event) {
+
+        if (!isLoggedIn) {
+            event.preventDefault();
+            showLoginPopup();
+            return;
+        }
+
+        const selectedPayment = document.querySelector(
+            'input[name="paymentMode"]:checked'
+        ).value;
+
+        // COD
+        if (selectedPayment === "Cash on Delivery") {
+            return;
+        }
+
+        // Online payment
+        event.preventDefault();
+
+        const button = placeOrderButton;
+        button.disabled = true;
+        button.innerText = "Opening Payment...";
+
+        let paymentFailureShown = false;
+
+        function resetButton() {
+            button.disabled = false;
+            button.innerText = "Place Order";
+        }
+
+        try {
+
+            const response = await fetch(
+                "<%= request.getContextPath() %>/createRazorpayOrder",
+                { method: "POST" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Unable to create payment.");
+            }
+
+            const options = {
+                key: data.keyId,
+                amount: data.amount,
+                currency: data.currency,
+                name: "Virundhu",
+                description: "Food Order",
+                order_id: data.orderId,
+
+                handler: async function(paymentResponse) {
+
+                    button.disabled = true;
+                    button.innerText = "Verifying Payment...";
+
+                    try {
+
+                        const formData = new URLSearchParams();
+
+                        formData.append("address",
+                            document.getElementById("address").value);
+
+                        formData.append("razorpay_order_id",
+                            paymentResponse.razorpay_order_id);
+
+                        formData.append("razorpay_payment_id",
+                            paymentResponse.razorpay_payment_id);
+
+                        formData.append("razorpay_signature",
+                            paymentResponse.razorpay_signature);
+
+                        const verifyResponse = await fetch(
+                            "<%= request.getContextPath() %>/verifyRazorpayPayment",
+                            {
+                                method: "POST",
+                                headers: {
+                                    "Content-Type":
+                                    "application/x-www-form-urlencoded;charset=UTF-8"
+                                },
+                                body: formData.toString()
+                            }
+                        );
+
+                        const result = await verifyResponse.json();
+
+                        if (verifyResponse.ok && result.success === true) {
+
+                            window.location.href =
+                                "<%= request.getContextPath() %>/orderSuccess";
+
+                        } else {
+                            throw new Error(
+                                result.message || result.error ||
+                                "Payment verification failed."
+                            );
+                        }
+
+                    } catch (error) {
+                        alert("Payment verification failed: " + error.message);
+                        resetButton();
+                    }
+                },
+
+                modal: {
+                    ondismiss: function() {
+                        resetButton();
+
+                        if (!paymentFailureShown) {
+                            alert("Payment cancelled. You can try again.");
+                        }
+                    }
+                },
+
+                theme: {
+                    color: "#ff6b00"
+                }
+            };
+
+            const razorpay = new Razorpay(options);
+
+            razorpay.on("payment.failed", function(paymentError) {
+
+                paymentFailureShown = true;
+
+                alert(
+                    "Payment Failed: " +
+                    (paymentError.error.description ||
+                    "Your payment could not be completed.")
+                );
+
+                resetButton();
+            });
+
+            razorpay.open();
+
+        } catch (error) {
+            alert("Payment Error: " + error.message);
+            resetButton();
+        }
+
+    });
+
+});
+</script>
+
 
 </body>
 </html>

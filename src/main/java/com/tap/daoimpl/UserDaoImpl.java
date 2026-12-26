@@ -1,3 +1,4 @@
+
 package com.tap.daoimpl;
 
 import java.sql.Connection;
@@ -31,13 +32,14 @@ public class UserDaoImpl implements UserDao {
             "DELETE FROM user WHERE userId = ?";
 
 
+    // User registration
     @Override
     public void addUser(User user) {
 
         try (Connection connection = DBConnection.getConnection();
-             PreparedStatement statement =
-                     connection.prepareStatement(INSERT_USER,
-                             PreparedStatement.RETURN_GENERATED_KEYS)) {
+             PreparedStatement statement = connection.prepareStatement(
+                     INSERT_USER,
+                     PreparedStatement.RETURN_GENERATED_KEYS)) {
 
             statement.setString(1, user.getUsername());
             statement.setString(2, user.getPassword());
@@ -46,21 +48,61 @@ public class UserDaoImpl implements UserDao {
             statement.setString(5, user.getAddress());
             statement.setString(6, user.getRole());
 
-            statement.executeUpdate();
+            int rowsInserted = statement.executeUpdate();
+
+            System.out.println("Rows inserted: " + rowsInserted);
 
             try (ResultSet resultSet = statement.getGeneratedKeys()) {
-
                 if (resultSet.next()) {
                     user.setUserId(resultSet.getInt(1));
+                    System.out.println(
+                            "Generated User ID: " + user.getUserId());
                 }
             }
 
         } catch (SQLException e) {
+            System.out.println("USER INSERT FAILED!");
             e.printStackTrace();
         }
     }
 
 
+    // Safe insertion for Google registration
+    @Override
+    public boolean addUserSafely(User user) throws SQLException {
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement = connection.prepareStatement(
+                     INSERT_USER,
+                     PreparedStatement.RETURN_GENERATED_KEYS)) {
+
+            statement.setString(1, user.getUsername());
+            statement.setString(2, user.getPassword());
+            statement.setString(3, user.getEmail());
+            statement.setString(4, user.getPhone());
+            statement.setString(5, user.getAddress());
+            statement.setString(6, user.getRole());
+
+            int rowsInserted = statement.executeUpdate();
+
+            if (rowsInserted != 1) {
+                return false;
+            }
+
+            try (ResultSet resultSet = statement.getGeneratedKeys()) {
+
+                if (resultSet.next()) {
+                    user.setUserId(resultSet.getInt(1));
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
+
+    // Get user by ID
     @Override
     public User getUser(int userId) {
 
@@ -96,6 +138,45 @@ public class UserDaoImpl implements UserDao {
     }
 
 
+    // Get user by email
+    @Override
+    public User getUserByEmail(String email) {
+
+        User user = null;
+
+        String query = "SELECT * FROM user WHERE email = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, email);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                if (resultSet.next()) {
+
+                    user = new User();
+
+                    user.setUserId(resultSet.getInt("userId"));
+                    user.setUsername(resultSet.getString("username"));
+                    user.setPassword(resultSet.getString("password"));
+                    user.setEmail(resultSet.getString("email"));
+                    user.setPhone(resultSet.getString("phone"));
+                    user.setAddress(resultSet.getString("address"));
+                    user.setRole(resultSet.getString("role"));
+                }
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return user;
+    }
+
+
+    // Get all users
     @Override
     public List<User> getAllUsers() {
 
@@ -129,6 +210,7 @@ public class UserDaoImpl implements UserDao {
     }
 
 
+    // Update complete user details
     @Override
     public void updateUser(User user) {
 
@@ -152,6 +234,54 @@ public class UserDaoImpl implements UserDao {
     }
 
 
+    // Update only profile details
+    @Override
+    public boolean updateProfile(User user) throws SQLException {
+
+        String query =
+                "UPDATE user SET username = ?, email = ?, "
+              + "phone = ?, address = ? WHERE userId = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, user.getUsername());
+            statement.setString(2, user.getEmail());
+            statement.setString(3, user.getPhone());
+            statement.setString(4, user.getAddress());
+            statement.setInt(5, user.getUserId());
+
+            int rowsUpdated = statement.executeUpdate();
+
+            return rowsUpdated == 1;
+        }
+    }
+
+
+    // Update password
+    @Override
+    public boolean updatePassword(int userId, String newPassword)
+            throws SQLException {
+
+        String query =
+                "UPDATE user SET password = ? WHERE userId = ?";
+
+        try (Connection connection = DBConnection.getConnection();
+             PreparedStatement statement =
+                     connection.prepareStatement(query)) {
+
+            statement.setString(1, newPassword);
+            statement.setInt(2, userId);
+
+            int rowsUpdated = statement.executeUpdate();
+
+            return rowsUpdated == 1;
+        }
+    }
+
+
+    // Delete user
     @Override
     public void deleteUser(int userId) {
 

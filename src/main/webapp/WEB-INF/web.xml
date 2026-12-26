@@ -1,8 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="https://jakarta.ee/xml/ns/jakartaee" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd" id="WebApp_ID" version="5.0">
-  <display-name>virundhu</display-name>
-  <welcome-file-list>
-    <welcome-file>restaurants</welcome-file>
-   
-  </welcome-file-list>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_5_0.xsd"
+         version="5.0">
+
+    <display-name>virundhu</display-name>
+
+    <!-- Register RegisterServlet -->
+
+    <servlet>
+        <servlet-name>RegisterServlet</servlet-name>
+        <servlet-class>com.tap.controller.RegisterServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>RegisterServlet</servlet-name>
+        <url-pattern>/register</url-pattern>
+    </servlet-mapping>
+
+    <!-- Register MyOrdersServlet -->
+
+    <servlet>
+        <servlet-name>MyOrdersServlet</servlet-name>
+        <servlet-class>com.tap.controller.MyOrdersServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>MyOrdersServlet</servlet-name>
+        <url-pattern>/myOrders</url-pattern>
+    </servlet-mapping>
+
+    <!-- Welcome Page -->
+
+    <welcome-file-list>
+        <welcome-file>restaurants</welcome-file>
+    </welcome-file-list>
+    
+    
+<servlet>
+    <servlet-name>OrderDetailsServlet</servlet-name>
+    <servlet-class>com.tap.controller.OrderDetailsServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>OrderDetailsServlet</servlet-name>
+    <url-pattern>/orderDetails</url-pattern>
+</servlet-mapping>
+    
+    <servlet>
+    <servlet-name>OrderTrackingServlet</servlet-name>
+    <servlet-class>com.tap.controller.OrderTrackingServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>OrderTrackingServlet</servlet-name>
+    <url-pattern>/orderTracking</url-pattern>
+</servlet-mapping>
+
 </web-app>

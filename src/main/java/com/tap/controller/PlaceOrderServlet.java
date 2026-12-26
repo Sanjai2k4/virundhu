@@ -1,15 +1,18 @@
+
 package com.tap.controller;
 
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.tap.dao.OrderDao;
-import com.tap.dao.OrderItemDao;
 import com.tap.daoimpl.OrderDaoImpl;
-import com.tap.daoimpl.OrderItemDaoImpl;
 import com.tap.model.Cart;
 import com.tap.model.CartItem;
 import com.tap.model.Order;
 import com.tap.model.OrderItem;
+import com.tap.model.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -24,12 +27,11 @@ public class PlaceOrderServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
     private OrderDao orderDao;
-    private OrderItemDao orderItemDao;
 
     @Override
     public void init() throws ServletException {
+
         orderDao = new OrderDaoImpl();
-        orderItemDao = new OrderItemDaoImpl();
 
         System.out.println("PlaceOrderServlet initialized");
     }
@@ -40,52 +42,89 @@ public class PlaceOrderServlet extends HttpServlet {
             HttpServletResponse response)
             throws ServletException, IOException {
 
-        HttpSession session = request.getSession();
+        String contextPath = request.getContextPath();
 
-        // Get cart from session
+        // STEP 1: Check existing session
+        HttpSession session = request.getSession(false);
+
+        if (session == null) {
+
+            response.sendRedirect(
+                contextPath + "/login.jsp?error=loginRequired"
+            );
+
+            return;
+        }
+
+        // STEP 2: Verify logged-in user
+        Object userObject = session.getAttribute("loggedInUser");
+
+        if (!(userObject instanceof User)) {
+
+            response.sendRedirect(
+                contextPath + "/login.jsp?error=loginRequired"
+            );
+
+            return;
+        }
+
+        User loggedInUser = (User) userObject;
+
+        if (loggedInUser.getUserId() <= 0) {
+
+            response.sendRedirect(
+                contextPath + "/login.jsp?error=loginRequired"
+            );
+
+            return;
+        }
+
+        int userId = loggedInUser.getUserId();
+
+        // STEP 3: Get cart
         Cart cart = (Cart) session.getAttribute("cart");
 
-        // Check cart
-        if (cart == null || cart.getItems().isEmpty()) {
-            response.sendRedirect(
-                    request.getContextPath() + "/cart");
+        if (cart == null || cart.getItems() == null
+                || cart.getItems().isEmpty()) {
+
+            response.sendRedirect(contextPath + "/cart");
+
             return;
         }
 
-        // Get delivery address
+        // STEP 4: Get delivery address
         String address = request.getParameter("address");
 
-        // Get payment mode
+        if (address == null || address.trim().isEmpty()) {
+
+            response.sendRedirect(
+                contextPath + "/checkout.jsp?error=invalidAddress"
+            );
+
+            return;
+        }
+
+        address = address.trim();
+
+        // STEP 5: Get payment mode
         String paymentMode = request.getParameter("paymentMode");
 
-        // Validate address
-        if (address == null || address.trim().isEmpty()) {
+        if (paymentMode == null ||
+                !(paymentMode.equals("Cash on Delivery")
+                || paymentMode.equals("Online"))) {
+
             response.sendRedirect(
-                    request.getContextPath() + "/checkout.jsp");
+                contextPath + "/checkout.jsp?error=invalidPaymentMode"
+            );
+
             return;
         }
 
-        // Validate payment mode
-        if (paymentMode == null || paymentMode.trim().isEmpty()) {
-            response.sendRedirect(
-                    request.getContextPath() + "/checkout.jsp");
-            return;
-        }
-
-        /*
-         * Temporary user ID.
-         * Later we will get this from the logged-in user's session.
-         */
-        int userId = 1;
-
-        /*
-         * Currently orders table requires one restaurantId.
-         * We take the restaurant ID from the first cart item.
-         */
+        // STEP 6: Get restaurant ID
         int restaurantId =
                 cart.getItems().get(0).getRestaurantId();
 
-        // Create Order object
+        // STEP 7: Create order
         Order order = new Order();
 
         order.setUserId(userId);
@@ -95,40 +134,57 @@ public class PlaceOrderServlet extends HttpServlet {
         order.setPaymentMode(paymentMode);
         order.setAddress(address);
 
-        // Save order
-        orderDao.addOrder(order);
+        // STEP 8: Prepare order items
+        List<OrderItem> orderItems = new ArrayList<>();
 
-        // Get generated order ID
-        int orderId = order.getOrderId();
-
-        // Check whether order was successfully created
-        if (orderId <= 0) {
-            response.sendRedirect(
-                    request.getContextPath() + "/checkout.jsp");
-            return;
-        }
-
-        // Save every cart item
         for (CartItem cartItem : cart.getItems()) {
 
             OrderItem orderItem = new OrderItem();
 
-            orderItem.setOrderId(orderId);
             orderItem.setMenuId(cartItem.getMenuId());
             orderItem.setQuantity(cartItem.getQuantity());
             orderItem.setPrice(cartItem.getPrice());
 
-            orderItemDao.addOrderItem(orderItem);
+            orderItems.add(orderItem);
         }
 
-        // Clear cart after successful order
-        cart.clearCart();
+        // STEP 9: Save order
+        try {
 
-        // Store order ID in session
-        session.setAttribute("lastOrderId", orderId);
+            orderDao.addOrderWithItems(order, orderItems);
 
-        // Go to success page
-        response.sendRedirect(
-                request.getContextPath() + "/order-success.jsp");
+            int orderId = order.getOrderId();
+
+            if (orderId <= 0) {
+
+                throw new SQLException(
+                    "Order ID was not generated."
+                );
+            }
+
+            // STEP 10: Clear cart after successful order
+            cart.clearCart();
+
+            // STEP 11: Store order ID
+            session.setAttribute("lastOrderId", orderId);
+
+            // STEP 12: Redirect
+            response.sendRedirect(
+                contextPath + "/orderSuccess"
+            );
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+
+            session.setAttribute(
+                "orderError",
+                "Unable to place your order. Please try again."
+            );
+
+            response.sendRedirect(
+                contextPath + "/checkout.jsp?error=orderFailed"
+            );
+        }
     }
 }

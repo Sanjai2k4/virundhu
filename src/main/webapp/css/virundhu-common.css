@@ -88,72 +88,51 @@ body {
     transform: scale(0.97);
 }
 
+
 /* =========================================================
-   NAVIGATION LINKS
-   ========================================================= */
-
-.virundhu-nav-links {
-    display: flex;
-    align-items: center;
-
-    gap: 8px;
-
-    margin-left: auto;
-}
+   HOME BUTTON - ENHANCED DESIGN
+========================================================= */
 
 .virundhu-nav-link {
     position: relative;
-
     display: inline-flex;
     align-items: center;
+    justify-content: center;
 
-    padding: 10px 14px;
+    padding: 10px 20px;
 
+    background: #fff3e8;
     color: #333333;
 
-    font-size: 15px;
-    font-weight: 500;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
 
     text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 12px;
 
-    border-radius: 10px;
-
-    transition:
-        color 0.25s ease,
-        background-color 0.25s ease,
-        transform 0.25s ease;
+    transition: all 0.3s ease;
 }
 
 .virundhu-nav-link::after {
-    content: "";
-
-    position: absolute;
-
-    left: 14px;
-    right: 14px;
-    bottom: 5px;
-
-    height: 2px;
-
-    background: #ff6b00;
-
-    transform: scaleX(0);
-
-    transform-origin: center;
-
-    transition: transform 0.25s ease;
+    display: none;
 }
 
 .virundhu-nav-link:hover {
-    color: #ff6b00;
-
-    background: #fff3e8;
-
-    transform: translateY(-1px);
+    background: #ff6b00;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(255, 107, 0, 0.22);
 }
 
-.virundhu-nav-link:hover::after {
-    transform: scaleX(1);
+.virundhu-nav-link:active {
+    transform: scale(0.97);
+}
+
+.virundhu-nav-link:focus-visible {
+    outline: 3px solid rgba(255, 107, 0, 0.35);
+    outline-offset: 3px;
 }
 
 /* =========================================================
@@ -227,10 +206,11 @@ body {
 
     padding: 11px 20px;
 
-    background: #171717;
+   background: #ff6b00;
+
     color: white;
 
-    border: 2px solid #171717;
+    border: 2px solid #ff6b00;
     border-radius: 12px;
 
     font-size: 14px;
@@ -382,4 +362,239 @@ body {
     .virundhu-brand {
         font-size: 29px !important;
     }
+}
+
+/* =========================================================
+   USER GREETING
+========================================================= */
+
+.virundhu-greeting {
+    font-family: "Pacifico", cursive;
+    font-size: 25px;
+    font-weight: 400;
+    color: #ff6b00;
+    white-space: nowrap;
+    margin-right: 8px;
+    padding: 8px 5px;
+}
+
+/* =========================================================
+   PROFILE DROPDOWN
+========================================================= */
+
+.virundhu-profile-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* PROFILE BUTTON */
+
+.virundhu-profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: #fff3e8;
+    color: #333333;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.virundhu-profile-trigger:hover {
+    background: #ff6b00;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(255, 107, 0, 0.22);
+}
+
+/* PERSON ICON */
+
+.virundhu-person-icon {
+    width: 21px;
+    height: 21px;
+    transition: transform 0.35s ease;
+}
+
+.virundhu-profile-trigger:hover .virundhu-person-icon {
+    transform: rotate(12deg) scale(1.12);
+}
+
+/* DROPDOWN ARROW */
+
+.virundhu-profile-arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.virundhu-profile-dropdown.open .virundhu-profile-arrow {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   PROFILE MENU
+========================================================= */
+
+.virundhu-profile-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 195px;
+    padding: 8px;
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.13);
+    z-index: 1100;
+    animation: profileMenuShow 0.25s ease;
+}
+
+.virundhu-profile-dropdown.open .virundhu-profile-menu {
+    display: block;
+}
+
+.virundhu-profile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    color: #333333;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: all 0.25s ease;
+}
+
+.virundhu-profile-menu a:hover {
+    background: #fff3e8;
+    color: #ff6b00;
+    padding-left: 17px;
+}
+
+.virundhu-dropdown-divider {
+    height: 1px;
+    margin: 6px 5px;
+    background: #eeeeee;
+}
+
+.virundhu-profile-menu .virundhu-logout-item {
+    color: #e53935;
+}
+
+.virundhu-profile-menu .virundhu-logout-item:hover {
+    background: #fff0ef;
+    color: #d32f2f;
+}
+
+/* DROPDOWN ANIMATION */
+
+@keyframes profileMenuShow {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   MOBILE NAVBAR ADJUSTMENTS
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .virundhu-greeting {
+        text-align: center;
+        margin: 3px 0 8px;
+        font-size: 17px;
+    }
+
+    .virundhu-profile-dropdown {
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .virundhu-profile-trigger {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .virundhu-profile-menu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        margin-top: 8px;
+        box-shadow: none;
+        background: #fffaf5;
+        border-radius: 12px;
+    }
+}
+/* =========================================================
+   NAVBAR - PERFECT VERTICAL ALIGNMENT
+========================================================= */
+
+.virundhu-nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.virundhu-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Home Button */
+.virundhu-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    min-width: 95px;
+    padding: 0 20px;
+    margin: 0;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+/* Profile Dropdown Container */
+.virundhu-profile-dropdown {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    margin: 0;
+}
+
+/* Profile Button */
+.virundhu-profile-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    min-width: 140px;
+    margin: 0;
+    line-height: 1;
+    box-sizing: border-box;
+}
+
+/* Greeting Alignment */
+.virundhu-greeting {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    line-height: 1.2;
 }
